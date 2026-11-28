@@ -20,6 +20,20 @@ export const Skills = () => (
         <dt>Bancos de dados</dt>
         <dd>PostgreSQL, MySQL, MongoDB</dd>
       </div>
+      <div>
+        <dt>Nuvem e contêineres</dt>
+        <dd>AWS (Lambda, S3 e CloudWatch), DigitalOcean, Docker e Kubernetes</dd>
+      </div>
+      <div>
+        <dt>Servidores e entrega</dt>
+        <dd>NGINX, Caddy, Traefik e CI/CD</dd>
+      </div>
     </dl>
+    <p className="skills-experience">
+      Em projetos da Cofounder AI e da Xflow, configurei servidores do zero,
+      cuidei dos pipelines de CI/CD e dos deploys e ajustei os recursos de nuvem
+      conforme a demanda. Em fases diferentes desses projetos, usei e testei
+      Caddy e Traefik.
+    </p>
   </section>
 );
