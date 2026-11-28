@@ -4,7 +4,7 @@ import rentxImg from '../../assets/img/rentx.png'
 import suetubeImg from '../../assets/img/suetube.png'
 import boucingBallsImg from '../../assets/img/bouncingballs.png'
 
-export default [
+export const studies = [
   {
     title: 'Cryptoblle',
     description: 'Informações e notícias sobre as principais criptomoedas',
@@ -14,7 +14,7 @@ export default [
   },
   {
     title: 'DpMovies',
-    description: 'Aplicação de filmes resposiva utilizando react',
+    description: 'Catálogo responsivo de filmes desenvolvido com React',
     imgUrl: dpMpviesImg,
     link: 'https://github.com/DiogoJorge1401/dpMovies_react',
 
@@ -28,7 +28,7 @@ export default [
   },
   {
     title: 'SueTube',
-    description: 'Um clone do YouYube',
+    description: 'Recriação da interface do YouTube',
     imgUrl: suetubeImg,
     link: 'https://github.com/DiogoJorge1401/suetube-frontend',
 
@@ -40,4 +40,4 @@ export default [
     link: 'https://github.com/DiogoJorge1401/bouncing_balls',
 
   },
-]
+] as const

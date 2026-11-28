@@ -1,79 +1,71 @@
-import { useEffect, useState } from "react";
-import { Container, Nav, Navbar } from "react-bootstrap";
-import logo from "../../assets/img/logo.svg";
+import { useEffect, useRef, useState } from "react";
+import { Container } from "react-bootstrap";
+import { FiMenu, FiX } from "react-icons/fi";
 import { SocialIcons } from "../SocialIcons";
 import "./index.scss";
 
+const sections = [
+  { id: "projects", label: "Projetos" },
+  { id: "skills", label: "Tecnologias" },
+  { id: "connect", label: "Contato" },
+] as const;
+
 export const NavBar = () => {
-  const [activeLink, setActiveLink] = useState("home");
-  const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const resetAtDesktop = () => {
+      if (desktop.matches) setExpanded(false);
     };
-
-    window.addEventListener("scroll", onScroll);
-
-    return () => window.removeEventListener("scroll", onScroll);
+    desktop.addEventListener("change", resetAtDesktop);
+    return () => desktop.removeEventListener("change", resetAtDesktop);
   }, []);
 
-  const isActiveLink = (link: string) => (activeLink === link ? " active" : "");
-
-  function onUpdateActiveLink(link: string) {
-    return (e: React.MouseEvent<HTMLElement, MouseEvent>) => {
-      e.stopPropagation();
-      setActiveLink(link);
-    };
-  }
+  const visitSection = (id: string) => {
+    setExpanded(false);
+    document.getElementById(id)?.focus({ preventScroll: true });
+  };
 
   return (
-    <Navbar expand="lg" className={scrolled ? "scrolled" : ""}>
-      <Container>
-        <Navbar.Brand href="#home">
-          <img src={logo} alt="Logo" />
-        </Navbar.Brand>
-
-        <Navbar.Toggle aria-controls="basic-navbar-nav">
-          <span className="navbar-toggler-icon"></span>
-        </Navbar.Toggle>
-
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="me-auto">
-            <Nav.Link
-              href="#home"
-              className={`navbar-link${isActiveLink("home")}`}
-              onClick={onUpdateActiveLink("home")}
-            >
-              Home
-            </Nav.Link>
-
-            <Nav.Link
-              href="#skills"
-              className={`navbar-link${isActiveLink("skills")}`}
-              onClick={onUpdateActiveLink("skills")}
-            >
-              Habilidades
-            </Nav.Link>
-
-            <Nav.Link
-              href="#projects"
-              className={`navbar-link${isActiveLink("projects")}`}
-              onClick={onUpdateActiveLink("projects")}
-            >
-              Projetos
-            </Nav.Link>
-          </Nav>
-
-          <span className="navbar-text">
+    <header className="masthead">
+      <nav
+        aria-label="Navegação principal"
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || !expanded) return;
+          event.preventDefault();
+          setExpanded(false);
+          toggle.current?.focus();
+        }}
+      >
+        <Container className="masthead-grid">
+          <a className="masthead-brand" href="#home" onClick={() => visitSection("home")}>
+            Diogo Jorge
+          </a>
+          <button
+            ref={toggle}
+            type="button"
+            className="masthead-toggle"
+            aria-label="Menu de navegação"
+            aria-controls="portfolio-nav"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((open) => !open)}
+          >
+            Menu {expanded ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          </button>
+          <div className="masthead-links" id="portfolio-nav">
+            <ul>
+              {sections.map(({ id, label }) => (
+                <li key={id}>
+                  <a href={`#${id}`} onClick={() => visitSection(id)}>{label}</a>
+                </li>
+              ))}
+            </ul>
             <SocialIcons />
-
-            <a className="vvd" href='#connect'>
-              <span>Let's connect</span>
-            </a>
-          </span>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+          </div>
+        </Container>
+      </nav>
+    </header>
   );
 };

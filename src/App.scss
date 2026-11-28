@@ -1,95 +1,203 @@
-/* Custom Fonts */
-@import url("styles/fonts.scss");
+:root {
+  --paper: #f3f0e8;
+  --sheet: #ebe6db;
+  --ink: #211e1a;
+  --muted: #575049;
+  --rule: #bdb4a5;
+  --accent: #a33622;
+  --accent-active: #7e2819;
+  --action-ink: #fff9ef;
+  --inverse: #25221f;
+  --inverse-ink: #f3f0e8;
+  --inverse-muted: #d4c9bb;
+  --inverse-rule: #625951;
+  --inverse-accent: #ffc0a7;
+  --hairline: 1px solid var(--rule);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --section-space: clamp(3.25rem, 6.8vw, 6rem);
+  --spread-gap: clamp(2rem, 5vw, 5rem);
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --target-size: 44px;
+  --label-size: 0.875rem;
+  --body-size: 1.0625rem;
+  --lead-size: clamp(1.0625rem, 1.45vw, 1.1875rem);
+  --role-size: clamp(1.375rem, 2.65vw, 2.125rem);
+  --case-size: clamp(1.375rem, 2.5vw, 2rem);
+  --section-size: clamp(1.875rem, 4.2vw, 3.75rem);
+  --display-size: clamp(2.85rem, 6.4vw, 6rem);
+  color-scheme: light;
+}
 
-/* Default CSS*/
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #211e1a;
+    --sheet: #2d2823;
+    --ink: var(--inverse-ink);
+    --muted: var(--inverse-muted);
+    --rule: var(--inverse-rule);
+    --accent: var(--inverse-accent);
+    --accent-active: #ffdac9;
+    --action-ink: #211e1a;
+    color-scheme: dark;
+  }
 }
 
 html {
-  overflow-x: hidden;
   scroll-behavior: smooth;
-  scroll-padding-top: 4.75rem;
+  scroll-padding-block-start: var(--space-4);
+  scrollbar-color: var(--muted) var(--sheet);
+}
 
-  @media screen and (max-width: 1024px) {
-    font-size: 95%;
-  }
-
-  @media screen and (max-width: 768px) {
-    font-size: 90%;
-  }
-
-  @media screen and (max-width: 480px) {
-    font-size: 85%;
-  }
-
-  @media screen and (max-width: 320px) {
-    font-size: 80%;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
-  font-weight: 400;
-  overflow-x: hidden;
-  position: relative;
-  background-color: #121212 !important;
-  color: #fff !important;
-  font-family: "Centra", sans-serif !important;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--body-size)/1.52 Centra, system-ui, sans-serif;
+  caret-color: var(--accent);
+  overflow-wrap: anywhere;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+#root .container {
+  --bs-gutter-x: calc(2 * var(--gutter));
+  max-inline-size: 91rem;
+}
+
+h1, h2, h3, p, figure {
   margin: 0;
-  padding: 0;
-  line-height: normal;
 }
 
-p,
-a,
-li,
-button,
-ul {
-  margin: 0;
-  padding: 0;
-  line-height: normal;
-  text-decoration: none;
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
-button,
-input,
-textarea {
-  outline: none;
-  border: none;
+h2 {
+  font-size: var(--section-size);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-weight: 700;
+  line-height: 1.13;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
 }
 
 img {
-  width: 100%;
-  height: auto;
+  max-inline-size: 100%;
+  block-size: auto;
 }
 
-button {
-  border: 0;
-  background-color: transparent;
+::selection {
+  background: var(--accent);
+  color: var(--action-ink);
 }
 
-:focus:is(input, textarea, select) {
-  outline: none;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
-@media (min-width: 1700px) {
-  main .container {
-    max-width: 100%;
-    padding: 0 9.5rem;
+[tabindex="-1"]:focus {
+  outline-offset: -2px;
+}
+
+.skip-link {
+  position: absolute;
+  inset: var(--space-2) auto auto var(--space-2);
+  z-index: 1;
+  padding: var(--space-2) var(--space-4);
+  background: var(--sheet);
+  min-block-size: var(--target-size);
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    min-block-size: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+}
+
+.portfolio-primary,
+.portfolio-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-block-size: var(--target-size);
+  font-weight: 700;
+
+  svg { flex: none; }
+}
+
+.portfolio-primary {
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent);
+  color: var(--action-ink);
+
+  &:hover,
+  &:active {
+    background: var(--accent-active);
+    color: var(--action-ink);
+  }
+
+  &:active { text-decoration: underline; }
+}
+
+.portfolio-link {
+  color: var(--ink);
+  text-decoration: underline;
+
+  &:hover,
+  &:active { color: var(--accent); }
+}
+
+.closing,
+.footer {
+  --paper: var(--inverse);
+  --sheet: var(--inverse);
+  --ink: var(--inverse-ink);
+  --muted: var(--inverse-muted);
+  --rule: var(--inverse-rule);
+  --accent: var(--inverse-accent);
+  --accent-active: #ffdac9;
+  --action-ink: #211e1a;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.closing > .container {
+  display: grid;
+  gap: var(--spread-gap);
+  padding-block: var(--section-space);
+}
+
+@media (min-width: 992px) {
+  .closing > .container {
+    grid-template-columns: 1.4fr 1fr;
   }
 }

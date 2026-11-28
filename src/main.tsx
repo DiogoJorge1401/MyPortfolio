@@ -1,5 +1,5 @@
-import 'aos/dist/aos.css';
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./styles/fonts.scss";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

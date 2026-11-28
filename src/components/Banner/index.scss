@@ -1,112 +1,136 @@
 .banner {
-  min-height: 100vh;
-  padding-top: 8rem;
-  display: flex;
-  align-items: center;
-  background-image: url("../../assets/img/banner-bg.png");
-  background-position: top center;
-  background-size: cover;
-  background-repeat: no-repeat;
-
-  [data-aos="fade-down"] {
-    transform: translate3d(0, -300px, 0);
-  }
-
-  .leftColBanner {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2rem;
-
-    @media screen and (max-width: 768px) {
-      margin-bottom: 2rem;
-    }
-
-    .tagline {
-      width: max-content;
-      display: inline-block;
-      padding: 0.5rem 0.75rem;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.0625rem;
-      background: linear-gradient(
-        90deg,
-        rgba(170, 54, 124, 0.5) 0,
-        rgba(74, 47, 189, 0.5) 100%
-      );
-
-      border: 0.0625rem solid rgba(255, 255, 255, 0.5);
-      border-radius: 0.5rem;
-    }
-
-    h1 {
-      font-size: 4rem;
-      font-weight: 700;
-      letter-spacing: 0.05rem;
-      line-height: 1;
-      height: 12.5rem;
-
-      @media screen and (max-width: 768px)  {
-        height: 15rem;
-      }
-
-      .wrap {
-        border-right: 0.1rem solid #666;
-      }
-    }
-
-    p {
-      color: #b8b8b8;
-      font-size: 1.25rem;
-      letter-spacing: 0.05rem;
-      line-height: 1;
-    }
-
-    a {
-      margin-top: 1.5rem;
-      display: flex;
-      align-items: center;
-
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: 0.05rem;
-
-      svg {
-        margin-left: 0.625rem;
-        font-size: 1.5rem;
-        transition: 0.3s ease-in-out;
-        line-height: 1;
-      }
-
-      &:hover {
-        svg {
-          margin-left: 1.5rem;
-        }
-      }
-    }
-  }
-
-  .rightColBanner {
-    img {
-      animation: updown 3s linear infinite;
-    }
-
-    @keyframes updown {
-      0% {
-        transform: translateY(-1.25rem);
-      }
-      50% {
-        transform: translateY(1.25rem);
-      }
-      100% {
-        transform: translateY(-1.25rem);
-      }
-    }
-  }
+  padding-block: var(--section-space);
 }
 
-span.cursor {
-  font-weight: 400;
-  color: lightblue;
+.banner-grid {
+  display: grid;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.banner h1 {
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 0.99;
+  letter-spacing: -0.04em;
+  text-shadow: 1px 1px var(--rule), 2px 2px var(--rule);
+}
+
+.banner-role {
+  margin-block-start: var(--space-4);
+  font-size: var(--role-size);
+  font-weight: 700;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.banner-summary {
+  max-inline-size: 56ch;
+  margin-block-start: var(--space-4);
+  color: var(--muted);
+  font-size: var(--lead-size);
+}
+
+.banner-location {
+  margin-block-start: var(--space-3);
+  font-size: var(--body-size);
+  color: var(--muted);
+}
+
+.banner .portfolio-primary {
+  margin-block-start: var(--space-6);
+}
+
+.reading-stack {
+  width: min(100%, 30rem);
+  justify-self: center;
+}
+
+.reading-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.67;
+  isolation: isolate;
+  perspective: 900px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+  overflow: clip;
+  &[data-dragging] { cursor: grabbing; }
+  &[data-dragging] .reading-sheet[data-depth="0"] { transition: none; }
+}
+
+.reading-sheet {
+  --sheet-bg: var(--sheet);
+  --sheet-accent: var(--accent);
+  position: absolute;
+  inset: 13% 18% 14% 8%;
+  padding: 4% 5%;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--sheet-bg);
+  color: var(--ink);
+  transform: translateX(var(--drag-x, 0px)) rotateY(-12deg) rotateX(6deg) rotateZ(-4deg);
+  box-shadow: 2px 4px 0 var(--rule);
+  pointer-events: none;
+  transition: transform 240ms cubic-bezier(.2,.72,.25,1), background-color 180ms ease-out;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+
+  &[data-depth="1"], &[data-depth="2"] { border-color: transparent; }
+  &[data-depth="1"] { z-index: 2; background: var(--accent); transform: translate(7%, -7%) rotateY(-12deg) rotateX(6deg) rotateZ(0deg); }
+  &[data-depth="2"] { z-index: 1; background: var(--muted); transform: translate(14%, -13%) rotateY(-12deg) rotateX(6deg) rotateZ(4deg); }
+  > * { transition: opacity 160ms ease-out; }
+  &:not([data-depth="0"]) > * { opacity: 0; }
+}
+
+.sheet-heading, .reading-record > div {
+  display: flex;
+  justify-content: space-between;
+  border-block-end: var(--hairline);
+  padding-block-end: 0.3rem;
+}
+.sheet-heading { font-size: var(--label-size); }
+.reading-shelf, .reading-request, .reading-record { margin-block: auto; }
+.reading-shelf { display: flex; align-items: center; gap: 5%; }
+.reading-shelf svg { width: 23%; }
+.reading-shelf strong, .reading-record strong { display: block; font-size: clamp(1.25rem, 2.6vw, 2rem); line-height: 1.15; }
+.reading-shelf span, .reading-record span { font-size: var(--label-size); color: var(--muted); }
+.reading-request { display: grid; line-height: 1.25; }
+.reading-request span { color: var(--accent); }
+.reading-sheet code { color: var(--ink); font-size: clamp(0.9rem, 1.5vw, 1.1rem); }
+.reading-record > div { padding-block: 0.12rem; }
+.reading-switch { display: flex; gap: var(--space-1); border-block-end: var(--hairline); }
+.reading-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 var(--space-3);
+  min-height: var(--target-size);
+  &:hover, &[aria-pressed="true"] { color: var(--accent); }
+  &[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 0.3em; font-weight: 700; }
+}
+.reading-stack figcaption p { margin: var(--space-2) 0 0; min-height: 3.1em; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reading-sheet, .reading-sheet > * { transition: none; }
+}
+
+@media (min-width: 768px) {
+  .banner-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: var(--spread-gap);
+  }
+
+}
+
+@media (max-width: 767px) {
+  .banner {
+    padding-block: var(--space-8) var(--space-10);
+  }
+
+  .banner .portfolio-primary {
+    margin-block-start: var(--space-4);
+  }
 }

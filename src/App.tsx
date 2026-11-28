@@ -9,11 +9,18 @@ import { Skills } from "./components/Skills";
 export const App = () => {
   return (
     <>
+      <a className="skip-link" href="#main-content">Pular para o conteúdo</a>
       <NavBar />
-      <Banner />
-      <Skills />
-      <Projects />
-      <Contact />
+      <main id="main-content" tabIndex={-1}>
+        <Banner />
+        <Projects />
+        <div className="closing">
+          <div className="container">
+            <Skills />
+            <Contact />
+          </div>
+        </div>
+      </main>
       <Footer />
     </>
   );

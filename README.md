@@ -1,2 +1,2 @@
 # MyPortfolio
-## Look here: https://diogojorgeportfolio.netlify.app/
+Portfólio de Diogo Jorge: https://diogojorgeportfolio.netlify.app/

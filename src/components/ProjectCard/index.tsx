@@ -1,43 +1,21 @@
-import Aos from "aos";
-import { useEffect } from "react";
-import { Col } from "react-bootstrap";
+import { FiArrowUpRight } from "react-icons/fi";
 import "./index.scss";
 
-interface IProjectCard {
-  title: string;
-  description: string;
-  imgUrl: string;
-  link: string;
-  pos: number;
+interface ProjectCardProps {
+  readonly title: string;
+  readonly description: string;
+  readonly imgUrl: string;
+  readonly link: string;
 }
 
-export const ProjectCard = ({
-  description,
-  imgUrl,
-  title,
-  link,
-  pos,
-}: IProjectCard) => {
-  useEffect(() => {
-    Aos.init();
-  }, []);
-  
-  return (
-    <Col
-      sm={6}
-      md={4}
-      data-aos="flip-left"
-      data-aos-duration="2500"
-      data-aos-delay={pos * 100}
-    >
-      <a className="project-imgbox" href={link} target="_blank">
-        <img src={imgUrl} alt="" />
-
-        <div className="project-txts">
-          <h4>{title}</h4>
-          <span>{description}</span>
-        </div>
-      </a>
-    </Col>
-  );
-};
+export const ProjectCard = ({ description, imgUrl, title, link }: ProjectCardProps) => (
+  <article className="project-card">
+    <img src={imgUrl} alt="" loading="lazy" decoding="async" />
+    <div className="project-card-copy">
+      <h3>
+        <a href={link}>{title} <FiArrowUpRight aria-hidden="true" /></a>
+      </h3>
+      <p>{description}</p>
+    </div>
+  </article>
+);

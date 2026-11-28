@@ -1,70 +1,22 @@
-.skills {
-  position: relative;
-  padding-bottom: 3.25rem;
-  min-height: 85vh;
+.skills dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-8) 0 0;
+}
 
-  @media screen and (max-width: 768px) {
-    padding: 0 2rem 3.25rem;
-  }
+.skills dl > div { min-inline-size: 0; }
 
-  [data-aos="fade-right"] {
-    transform: translate3d(-300px, 0, 0);
-  }
+@media (max-width: 479px) {
+  .skills dl { grid-template-columns: minmax(0, 1fr); }
+}
 
-  .skill-bx {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-    gap: 2rem;
+.skills dl > div {
+  padding-block-start: var(--space-3);
+  border-block-start: var(--hairline);
+}
 
-    padding: 3.75rem 3.25rem;
-    margin-top: -1rem;
-    background: #151515;
-    border-radius: 4rem;
-
-    @media screen and (max-width: 480px) {
-      padding: 3.75rem 0;
-    }
-
-    p {
-      color: #b8b8b8;
-      font-size: 1.25rem;
-      letter-spacing: 0.05rem;
-      line-height: 1;
-    }
-
-    h2 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .skill-slider {
-      margin: 0 auto;
-      width: 80%;
-      position: relative;
-      gap: 1rem;
-
-      .react-multiple-carousel__arrow {
-        @media screen and (max-width: 320px) {
-          min-width: 3rem;
-          min-height: 3rem;
-        }
-      }
-
-      .item {
-        svg {
-          font-size: 10rem;
-        }
-      }
-    }
-  }
-
-  .background-image-left {
-    width: 40%;
-    position: absolute;
-    top: 28%;
-    bottom: 0;
-    z-index: -1;
-  }
+.skills dd {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
 }
